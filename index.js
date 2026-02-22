@@ -21,7 +21,12 @@ if (!fs.existsSync(uploadsDir)) {
 
 // Middleware
 app.use(cors({
-    origin: ['http://localhost:5173', 'http://localhost:3000'],
+    origin: [
+        'http://localhost:5173',
+        'http://localhost:3000',
+        'https://document-signature-app-backend-npbj.onrender.com', // Allow requests from this backend domain
+        // Add Vercel frontend URL here once deployed: 'https://yourapp.vercel.app'
+    ],
     credentials: true
 }));
 app.use(express.json());
@@ -29,6 +34,9 @@ app.use(express.urlencoded({ extended: true }));
 
 // Serve uploaded files statically (restricted – use route for protected access)
 app.use('/uploads', express.static(uploadsDir));
+
+// Favicon route (prevents 404 and CSP warnings)
+app.get('/favicon.ico', (req, res) => res.status(204).send());
 
 // Routes
 app.use('/api/auth', authRoutes);
